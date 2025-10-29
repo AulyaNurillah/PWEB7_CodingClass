@@ -15,6 +15,6 @@ return new class extends Migration {
         });
     }
     public function down(): void {
-        Schema::dropIfExists('paket_belajar');
+        Schema::drop('paket_belajar');
     }
 };

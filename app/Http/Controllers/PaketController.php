@@ -55,8 +55,51 @@ class PaketController extends Controller
     public function show($id)
     {
         $paket = DB::table('paket_belajar')->where('id', $id)->first();
-        if (!$paket) abort(404);
+        if (!$paket)
+        {
+            return redirect()->route('paket.index')->with('error', 'Paket tidak ditemukan.');
+        }
+
+        cookie()->queue('view_last_paket', $paket->nama_paket, 60);
 
         return view('paket.show', compact('paket'));
     }
+
+    public function addToCart($id)
+    {
+        $paket = DB::table('paket_belajar')->where('id', $id)->first();
+
+        if (!$paket)
+        {
+            return redirect()->route('paket.index')->with('error', 'Paket tidak ditemukan.');
+        }
+
+        $cart = session('cart', []);
+
+        $cart[$id] = [
+            'id' => $paket->id,
+            'nama_paket' => $paket->nama_paket,
+            'harga' => $paket->harga,
+        ];
+
+        session(['cart' => $cart]);
+
+
+        return redirect()->route('paket.cart')->with('success', 'Paket "' . $paket->nama_paket . '" ditambahkan ke keranjang!');
+    }
+
+    public function viewCart()
+    {
+        $cart = session('cart', []);
+        $total = array_sum(array_column($cart, 'harga'));
+
+        return view('paket.cart', compact('cart', 'total'));
+    }
+
+    public function clearCart()
+    {
+        session()->forget('cart');
+        return back()->with('success', 'Keranjang berhasil dikosongkan!');
+    }
+
 }

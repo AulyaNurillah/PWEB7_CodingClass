@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder {
             'role'=>'admin'
         ]);
         Pengguna::create([
-            'nama'=>'Siswa Contoh',
+            'nama'=>'Siswa',
             'email'=>'siswa@codingclass.com',
             'password'=>Hash::make('siswa123'),
             'role'=>'siswa'

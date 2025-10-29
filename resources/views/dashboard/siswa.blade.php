@@ -12,6 +12,13 @@
     <div class="bg-gradient-to-r from-blue-400 to-blue-600 text-white p-6 rounded-lg shadow-md">
         <h1 class="text-2xl font-bold">Halo🙌, {{ $nama }}!</h1>
         <p class="mt-2">Selamat datang di CodingClass! Belajar online jadi mudah dan menyenangkan. Pilih paket belajar, ikuti materi, dan tingkatkan skill kamu setiap hari.</p>
+
+        @if($paketlast)
+        <div class="bg-yellow-100 text-yellow-800 p-2 rounded mb-4 mt-4">
+            Terakhir kamu melihat paket: <strong>{{ $paketlast }}</strong>
+        </div>
+        @endif
+
     </div>
 
     <div>

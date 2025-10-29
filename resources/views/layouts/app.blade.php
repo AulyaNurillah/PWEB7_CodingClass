@@ -14,7 +14,11 @@
         <a href="{{ route('paket.index') }}" class="hover:underline">Paket</a>
         <a href="{{ route('transaksi.index') }}" class="hover:underline">Transaksi</a>
         <a href="{{ route('pengguna.index') }}" class="hover:underline">Profil</a>
-        <a href="{{ route('logout') }}" class="bg-red-500 px-3 py-1 rounded hover:bg-red-600">Logout</a>
+        @if(session()->has('user_id'))
+            <a href="{{ route('logout') }}" class="bg-red-500 px-3 py-1 rounded hover:bg-red-600">Logout</a>
+        @else
+            <a href="{{ route('login') }}" class="bg-blue-500 px-3 py-1 rounded hover:bg-blue-600">Login</a>
+        @endif
         </div>
     </nav>
 

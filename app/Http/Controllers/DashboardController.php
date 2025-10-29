@@ -20,11 +20,22 @@ class DashboardController extends Controller
         return view('dashboard.admin', compact('nama','totalPaket','selesai','menunggu','penggunaAktif'));
     }
 
+    // implemntasi session ada di fitur ini
     public function siswa()
     {
         $userId = session('user_id');
         $nama = session('nama');
 
+        if (!session()->has('dashboard_counter'))
+        {
+            session(['dashboard_counter' => 1]);
+        }
+        else
+        {
+            session(['dashboard_counter' => session('dashboard_counter') + 1]);
+        }
+
+        $counter = session('dashboard_counter');
         $paketRekomendasi = DB::table('paket_belajar')
             ->orderBy('created_at','desc')
             ->limit(3)
@@ -39,7 +50,9 @@ class DashboardController extends Controller
             ->limit(5)
             ->get();
 
-        return view('dashboard.siswa', compact('nama','paketRekomendasi','transaksiTerbaru'));
+        $paketlast = request()->cookie('view_last_paket');
+
+        return view('dashboard.siswa', compact('nama','paketRekomendasi','transaksiTerbaru', 'paketlast'));
     }
 
     public function index()
@@ -48,8 +61,18 @@ class DashboardController extends Controller
 
         if ($role === 'admin') {
             return redirect()->route('dashboard.admin');
-        } else {
+        } elseif ($role === 'siswa') {
             return redirect()->route('dashboard.siswa');
+        } else {
+            return redirect()->route('dashboard.guest');
         }
+    }
+
+    public function guest()
+    {
+        $nama = 'Pengunjung';
+        $paketRekomendasi = DB::table('paket_belajar')->orderBy('created_at','desc')->limit(3)->get();
+
+        return view('dashboard.guest', compact('nama', 'paketRekomendasi'));
     }
 }
